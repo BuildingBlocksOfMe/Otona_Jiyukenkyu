@@ -1,0 +1,16 @@
+{
+  "name": "research-platform",
+  "version": "1.0.0",
+  "description": "大人の自由研究投稿サイト",
+  "scripts": {
+    "install-all": "cd backend && npm install && cd ../frontend && npm install",
+    "dev": "concurrently \"cd backend && npm run dev\" \"cd frontend && npm start\"",
+    "build": "cd frontend && npm run build"
+  },
+  "keywords": ["research", "platform", "fullstack"],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

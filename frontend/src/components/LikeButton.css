@@ -1,0 +1,40 @@
+.like-button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background-color: #f5f5f5;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+  transition: all 0.3s;
+}
+
+.like-button:hover:not(:disabled) {
+  background-color: #ffe0e0;
+  border-color: #ff6b6b;
+}
+
+.like-button.liked {
+  background-color: #ffe0e0;
+  border-color: #ff6b6b;
+}
+
+.like-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.like-icon {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.like-count {
+  font-weight: 500;
+  color: #666;
+}
+
+.like-button.liked .like-count {
+  color: #ff6b6b;
+}

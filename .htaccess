@@ -1,0 +1,60 @@
+# React Router用のリダイレクト設定
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  
+  # APIリクエストは除外
+  RewriteCond %{REQUEST_URI} !^/api/
+  
+  # 既存のファイル・ディレクトリは除外
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  
+  # すべてをindex.htmlにリダイレクト
+  RewriteRule . /index.html [L]
+</IfModule>
+
+# セキュリティヘッダー
+<IfModule mod_headers.c>
+  # XSS保護
+  Header set X-XSS-Protection "1; mode=block"
+  
+  # クリックジャッキング保護
+  Header set X-Frame-Options "SAMEORIGIN"
+  
+  # MIMEタイプスニッフィング防止
+  Header set X-Content-Type-Options "nosniff"
+  
+  # Referrer-Policy
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Gzip圧縮
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html
+  AddOutputFilterByType DEFLATE text/css
+  AddOutputFilterByType DEFLATE text/javascript
+  AddOutputFilterByType DEFLATE text/xml
+  AddOutputFilterByType DEFLATE text/plain
+  AddOutputFilterByType DEFLATE application/javascript
+  AddOutputFilterByType DEFLATE application/json
+  AddOutputFilterByType DEFLATE application/xml
+</IfModule>
+
+# ブラウザキャッシュ設定
+<IfModule mod_expires.c>
+  ExpiresActive On
+  
+  # 画像
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/gif "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  
+  # CSS, JavaScript
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+  
+  # HTML
+  ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
