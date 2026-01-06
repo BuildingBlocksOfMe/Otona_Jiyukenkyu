@@ -1,0 +1,31 @@
+{
+  "name": "research-platform-backend",
+  "description": "大人の自由研究投稿サイト Backend API",
+  "repository": "https://github.com/BuildingBlocksOfMe/Otona_Jiyukenkyu",
+  "logo": "",
+  "keywords": ["node", "express", "api", "mysql"],
+  "scripts": {
+    "start": "node server.js"
+  },
+  "env": {
+    "NODE_ENV": {
+      "description": "Node environment",
+      "value": "production"
+    },
+    "PORT": {
+      "description": "Port to run the server on",
+      "value": "5000"
+    }
+  },
+  "formation": {
+    "web": {
+      "quantity": 1
+    }
+  },
+  "addons": [],
+  "buildpacks": [
+    {
+      "url": "heroku/nodejs"
+    }
+  ]
+}
